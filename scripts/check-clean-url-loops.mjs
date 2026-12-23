@@ -131,7 +131,7 @@ for (const absolutePath of await findHtmlFiles(root)) {
 const duplicateRoutes = [...filesByRoute].filter(([, files]) => files.length > 1);
 
 for (const [file, marker] of [
-  ["services/commercial-property-valuations.html", 'href="/london/commercial-appraisal/"'],
+  ["services/commercial-property-valuations.html", 'href="/london/commercial-appraisal"'],
   ["insights/commercial-appraisal-documents-ontario.html", "London commercial appraisal service</a>"],
   ["insights/industrial-property-appraisal-factors-ontario.html", "London industrial appraisal service</a>"],
 ]) {
