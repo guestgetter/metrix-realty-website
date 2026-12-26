@@ -96,6 +96,23 @@ for (const relativePath of ["index.html", "london/index.html", "llms.txt"]) {
   }
 }
 
+// The articles earn most search views but never linked to the pages buyers need.
+for (const slug of [
+  "what-is-aaci-designation", "what-is-cuspap", "bank-appraisal-vs-private-appraisal-ontario",
+  "appraisal-vs-realtor-cma-ontario", "commercial-appraisal-documents-ontario", "industrial-property-appraisal-factors-ontario",
+]) {
+  const article = await readFile(path.join(root, `insights/${slug}.html`), "utf8");
+  for (const route of ["/london/commercial-appraisal", "/windsor/commercial-appraisal"]) {
+    if (!article.includes(`href="${route}"`)) failures.push(`insights/${slug}.html: must link to ${route}`);
+  }
+}
+
+// Links must match the canonical address: Google was showing both the slash and no-slash London page.
+for (const relativePath of ["services/index.html", "services/commercial-property-valuations.html", "services/residential-property-appraisals.html", "london/index.html"]) {
+  const html = await readFile(path.join(root, relativePath), "utf8");
+  if (/href="\/(?:london|windsor)\/[a-z-]+\/"/.test(html)) failures.push(`${relativePath}: service link must not end in a slash`);
+}
+
 const vercel = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"));
 const redirectMap = new Map(
   (vercel.redirects ?? []).map(({ source, destination }) => [source, destination]),
