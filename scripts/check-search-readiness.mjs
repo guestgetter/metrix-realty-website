@@ -50,6 +50,9 @@ const pagesThatShouldBeIndexable = [
   "windsor/industrial-appraisal/index.html",
   "windsor/investment-appraisal/index.html",
   "windsor/litigation-support/index.html",
+  "sarnia/commercial-appraisal/index.html",
+  "chatham-kent/commercial-appraisal/index.html",
+  "kitchener-waterloo/commercial-appraisal/index.html",
 ];
 
 const expectedSitemapRoutes = [
@@ -60,6 +63,9 @@ const expectedSitemapRoutes = [
   "/windsor/industrial-appraisal",
   "/windsor/investment-appraisal",
   "/windsor/litigation-support",
+  "/sarnia/commercial-appraisal",
+  "/chatham-kent/commercial-appraisal",
+  "/kitchener-waterloo/commercial-appraisal",
 ];
 
 for (const relativePath of pagesThatShouldBeIndexable) {
@@ -111,6 +117,16 @@ for (const slug of [
 for (const relativePath of ["services/index.html", "services/commercial-property-valuations.html", "services/residential-property-appraisals.html", "london/index.html"]) {
   const html = await readFile(path.join(root, relativePath), "utf8");
   if (/href="\/(?:london|windsor)\/[a-z-]+\/"/.test(html)) failures.push(`${relativePath}: service link must not end in a slash`);
+}
+
+// Towns served without an office: the page must say so, and must never claim a local address.
+const marketAreas = await readFile(path.join(root, "market-areas.html"), "utf8");
+for (const town of ["sarnia", "chatham-kent", "kitchener-waterloo"]) {
+  const route = `/${town}/commercial-appraisal`;
+  const html = await readFile(path.join(root, `${town}/commercial-appraisal/index.html`), "utf8");
+  if (!/We do not have an office in/.test(html)) failures.push(`${route}: must say which office serves it`);
+  if (/"@type"\s*:\s*"LocalBusiness"/.test(html)) failures.push(`${route}: must not claim a local business`);
+  if (!marketAreas.includes(`href="${route}"`)) failures.push(`market-areas.html: must link to ${route}`);
 }
 
 const vercel = JSON.parse(await readFile(path.join(root, "vercel.json"), "utf8"));
