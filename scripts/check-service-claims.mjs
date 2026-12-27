@@ -3,7 +3,8 @@ import { readFile } from 'node:fs/promises';
 // These canonical production pages previously promised lender acceptance and
 // fixed rush delivery, including answers hidden in structured data.
 const pages = ["london/residential-appraisal/index.html", "windsor/commercial-appraisal/index.html", "windsor/industrial-appraisal/index.html", "windsor/investment-appraisal/index.html", 'services/index.html', 'services/commercial-property-valuations.html',
-  'services/residential-property-appraisals.html', 'london/commercial-appraisal/index.html'];
+  'services/residential-property-appraisals.html', 'london/commercial-appraisal/index.html',
+  'sarnia/commercial-appraisal/index.html', 'chatham-kent/commercial-appraisal/index.html', 'kitchener-waterloo/commercial-appraisal/index.html'];
 const failures = [];
 for (const page of pages) {
   const html = await readFile(page, 'utf8');
